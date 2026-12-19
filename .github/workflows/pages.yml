@@ -42,8 +42,14 @@ jobs:
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_DEMO_ADMIN: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: npm run build
+        run: |
+          echo "BASE_PATH=${BASE_PATH}"
+          if ! npm run build 2>&1 | tee /tmp/build.log; then
+            echo "::error::$(tail -n 30 /tmp/build.log | tr '\n' ' ' | cut -c1-1200)"
+            exit 1
+          fi
 
       - name: Disable Jekyll
         run: touch out/.nojekyll
