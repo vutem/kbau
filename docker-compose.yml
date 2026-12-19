@@ -1,0 +1,15 @@
+# Alternativa para o Dokploy (tipo "Compose"). Se usar o tipo "Application"
+# com o Dockerfile, ignore este arquivo.
+services:
+  kbau:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_SECRET: ${ADMIN_SECRET}
+    volumes:
+      - kbau-data:/app/data
+    expose:
+      - "3000"
+volumes:
+  kbau-data:
